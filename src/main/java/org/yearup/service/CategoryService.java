@@ -39,7 +39,6 @@ public class CategoryService
         // update category and return the updated category
         Category existing = categoryRepository.findById(categoryId).orElseThrow();
         existing.setName(category.getName());
-        existing.setCategoryId(category.getCategoryId());
         existing.setDescription(category.getDescription());
         return categoryRepository.save(existing);
     }
