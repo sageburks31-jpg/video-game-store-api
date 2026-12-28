@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>org.yearup</groupId>
-    <artifactId>capstone-api-starter</artifactId>
+    <artifactId>gamestore-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <properties>
