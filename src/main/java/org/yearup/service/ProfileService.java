@@ -4,8 +4,6 @@ import org.springframework.stereotype.Service;
 import org.yearup.models.Profile;
 import org.yearup.repository.ProfileRepository;
 
-import java.util.List;
-
 @Service
 public class ProfileService
 {
@@ -23,10 +21,6 @@ public class ProfileService
 
     public Profile getById(int productId) {
         return profileRepository.findById(productId).orElse(null);
-    }
-
-    public List<Profile> profileList(){
-        return profileRepository.findAll();
     }
 
     public Profile update(int productId, Profile product) {
