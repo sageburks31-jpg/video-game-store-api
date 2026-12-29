@@ -1,7 +1,5 @@
 # Video game store api
 
-### About:
-
 ### How to:
 step. 1: download the zip file from GitHub and unzip the file.
 
@@ -20,30 +18,13 @@ If you just see these lines and the title text(which isn't shown in this screens
 
 
 ### Additional Details:
-#### interesting code that I found:
-location: [AuthenticationController.java](src/main/java/org/yearup/controllers/AuthenticationController.java) on lines 44-66
+#### interesting code:
+location: [ProfileController.java](src/main/java/org/yearup/controllers/ProfileController.java) on lines 32-39
 ```java
-    @RequestMapping(value = "/login", method = RequestMethod.POST)
-    public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginDto loginDto) {
-        try
-        {
-            UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(loginDto.getUsername(), loginDto.getPassword());
-
-            Authentication authentication = authenticationManager.authenticate(authenticationToken);
-            SecurityContextHolder.getContext().setAuthentication(authentication);
-            String jwt = tokenProvider.createToken(authentication, false);
-
-            User user = userService.getByUserName(loginDto.getUsername());
-
-            HttpHeaders httpHeaders = new HttpHeaders();
-            httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, "Bearer " + jwt);
-            return new ResponseEntity<>(new LoginResponseDto(jwt, user), httpHeaders, HttpStatus.OK);
-        }
-        catch (AuthenticationException e)
-        {
-            // bad username/password -> 401 (not a 500)
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password.");
-        }
+    @PutMapping("")
+    @PreAuthorize("hasRole('ROLE_USER')")
+    public Profile updateProduct( @RequestBody Profile product) {
+        if (profileService.getById(1) == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return profileService.update(1, product);
     }
 ```
