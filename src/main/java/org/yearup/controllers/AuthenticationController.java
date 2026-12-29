@@ -58,12 +58,7 @@ public class AuthenticationController {
             return new ResponseEntity<>(new LoginResponseDto(jwt, user), httpHeaders, HttpStatus.OK);
         }
         catch (AuthenticationException e) {
-            // bad username/password -> 401 (not a 500)
-            HttpHeaders httpHeaders = new HttpHeaders();
-            httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, "Invalid username or password. ");
-
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password.");
         }
     }
 
@@ -75,7 +70,7 @@ public class AuthenticationController {
         if (exists)
         {
             // duplicate username -> 400 (not a 500)
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User Already Exists.");
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
         // create user
