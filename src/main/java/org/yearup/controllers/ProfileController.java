@@ -5,7 +5,11 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Profile;
+import org.yearup.models.User;
 import org.yearup.service.ProfileService;
+import org.yearup.service.UserService;
+
+import java.security.Principal;
 
 @RestController
 @RequestMapping("profile")
@@ -13,27 +17,33 @@ import org.yearup.service.ProfileService;
 public class ProfileController {
 
     private final ProfileService profileService;
+    private final UserService userService;
 
-    public ProfileController(ProfileService profileService) {
+    public ProfileController(ProfileService profileService, UserService userService) {
         this.profileService = profileService;
+        this.userService = userService;
+    }
+
+    public int getById(Principal principal) {
+        User user = userService.getByUserName(principal.getName());
+        return user.getId();
     }
 
     @GetMapping("")
     @PreAuthorize("hasRole('ROLE_USER')")
-    public Profile getById() {
-        Profile product = profileService.getById(1);
-
-        if (product == null)
+    public Profile getProfile(Principal principal) {
+        Profile profile = profileService.getById(getById(principal));
+        if (profile == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-
-        return product;
+        }
+        return profile;
     }
 
     @PutMapping("")
     @PreAuthorize("hasRole('ROLE_USER')")
-    public Profile updateProduct( @RequestBody Profile product) {
-        if (profileService.getById(1) == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        return profileService.update(1, product);
+    public Profile updateProduct(@RequestBody Profile product, Principal principal) {
+        if (profileService.getById(getById(principal)) == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return profileService.update(getById(principal), product);
     }
 
 }
