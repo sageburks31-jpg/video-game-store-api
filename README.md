@@ -10,9 +10,11 @@
 ### How to run:
 step. 1: download the zip file from GitHub and unzip the file.
 
-step. 2: open the file in IntelliJ and find then click [ECommerceApplication.java](src/main/java/org/yearup/ECommerceApplication.java) and enter ctrl + R to run the program. 
+step. 2: In MySQL Workbench, run database/create_database_easyshop.sql.
 
-step. 3: go to the Application link [here](http://localhost:63342/video-game-store-api/video-game-store-web-applications/capstone-client-videogamestore/index.html?_ijt=no6qf50rmt8q2nn3t7evhdnbl3&_ij_reload=RELOAD_ON_SAVE) (it should work from there).
+step. 3: open the file in IntelliJ and find then click [ECommerceApplication.java](src/main/java/org/yearup/ECommerceApplication.java) and enter ctrl + R to run the program. 
+
+step. 4: go to the Application link [here](http://localhost:63342/video-game-store-api/video-game-store-web-applications/capstone-client-videogamestore/index.html?_ijt=no6qf50rmt8q2nn3t7evhdnbl3&_ij_reload=RELOAD_ON_SAVE) (it should work from there).
 
 
 ### Screenshots:
